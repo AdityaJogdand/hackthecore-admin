@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const FONT = "Barlow, sans-serif";
 const ease = [0.22, 1, 0.36, 1];
-const API = `${import.meta.env.VITE_API_URL}`;
+const API = `${import.meta.env.VITE_BACKEND_URL}`;
 
 const authHeaders = () => ({
   "Content-Type": "application/json",
@@ -336,7 +336,7 @@ export default function CreateEvent() {
     };
 
     try {
-      const res = await fetch(`${API}/api/events`, {
+      const res = await fetch(`${API}/api/admin/events`, {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify(payload),

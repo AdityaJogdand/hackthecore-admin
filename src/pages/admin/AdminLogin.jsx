@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1];
 const FONT = "Barlow, sans-serif";
-const API_BASE = `${import.meta.env.VITE_API_URL}/api`;
+const API_BASE = `${import.meta.env.VITE_BACKEND_URL}/api`;
 
 export default function AdminLogin() {
   const [username, setUsername] = useState("");

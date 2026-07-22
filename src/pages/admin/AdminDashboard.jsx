@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1];
 const FONT = "Barlow, sans-serif";
-const API  = `${import.meta.env.VITE_API_URL}`;
+const API  = `${import.meta.env.VITE_BACKEND_URL}`;
 
 const authHeaders = () => ({
   "Content-Type": "application/json",
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
     try {
       const [eRes, bRes] = await Promise.all([
         fetch(`${API}/api/events`),
-        fetch(`${API}/api/partnerships/admin/list`, { headers: authHeaders() }),
+        fetch(`${API}/api/admin/partnerships`, { headers: authHeaders() }),
       ]);
 
       if (bRes.status === 401) {
@@ -108,7 +108,7 @@ export default function AdminDashboard() {
 
   const toggleCallDone = async (bookingId) => {
     try {
-      const res = await fetch(`${API}/api/partnerships/admin/${bookingId}/toggle-call`, {
+      const res = await fetch(`${API}/api/admin/partnerships/${bookingId}/toggle-call`, {
         method: "PATCH",
         headers: authHeaders(),
       });
@@ -126,8 +126,8 @@ export default function AdminDashboard() {
     setProjectsLoading(true);
     try {
       const [pendingRes, approvedRes] = await Promise.all([
-        fetch(`${API}/api/projects?status=pending`, { headers: authHeaders() }),
-        fetch(`${API}/api/projects?status=approved`, { headers: authHeaders() }),
+        fetch(`${API}/api/admin/projects?status=pending`, { headers: authHeaders() }),
+        fetch(`${API}/api/admin/projects?status=approved`, { headers: authHeaders() }),
       ]);
       const pendingData = await pendingRes.json();
       const approvedData = await approvedRes.json();
@@ -143,7 +143,7 @@ export default function AdminDashboard() {
 
   const reviewProject = async (id, action) => {
     try {
-      const res = await fetch(`${API}/api/projects/${id}/${action}`, {
+      const res = await fetch(`${API}/api/admin/projects/${id}/${action}`, {
         method: "PATCH",
         headers: authHeaders(),
       });
@@ -157,7 +157,7 @@ export default function AdminDashboard() {
   const deleteProject = async (id) => {
     if (!confirm("Delete this project permanently?")) return;
     try {
-      const res = await fetch(`${API}/api/projects/${id}`, {
+      const res = await fetch(`${API}/api/admin/projects/${id}`, {
         method: "DELETE",
         headers: authHeaders(),
       });
@@ -222,7 +222,7 @@ export default function AdminDashboard() {
 
   const toggleFeatured = async (id) => {
     try {
-      const res = await fetch(`${API}/api/events/${id}/featured`, {
+      const res = await fetch(`${API}/api/admin/events/${id}/featured`, {
         method: "PATCH",
         headers: authHeaders(),
       });
@@ -238,7 +238,7 @@ export default function AdminDashboard() {
   const deleteEvent = async (id, title) => {
     if (!window.confirm(`Are you sure you want to delete "${title}"?`)) return;
     try {
-      const res = await fetch(`${API}/api/events/${id}`, {
+      const res = await fetch(`${API}/api/admin/events/${id}`, {
         method: "DELETE",
         headers: authHeaders(),
       });
